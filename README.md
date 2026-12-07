@@ -1,34 +1,44 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Atras Shalhan, portfolio
 
-## Getting Started
+Personal portfolio built with Next.js (App Router), TypeScript, Tailwind CSS, Motion and Lenis.
+Two languages: Indonesian at `/` and English at `/en`.
 
-First, run the development server:
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 (Indonesian) and http://localhost:3000/en (English).
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Configure
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+Copy `.env.example` to `.env.local` and set the public URL of the deployed site:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
 
-## Learn More
+It is used for canonical URLs, hreflang, sitemap, Open Graph and JSON-LD.
 
-To learn more about Next.js, take a look at the following resources:
+Other values live in [src/lib/site.ts](src/lib/site.ts) (WhatsApp number, CloudCrafters URL).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things are
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+| Path | What |
+| --- | --- |
+| `src/content/id.ts`, `src/content/en.ts` | All page copy, one file per language |
+| `src/content/projects.ts` | Project facts and service tile layout |
+| `src/components/` | Page sections (server) and small interactive parts (client) |
+| `src/app/(id)`, `src/app/en` | One root layout per language (sets `<html lang>`) |
+| `src/app/globals.css` | Design tokens and component styles |
+| `src/lib/seo.ts` | Metadata and JSON-LD |
+| `public/media/` | Warteg Online demo video and poster |
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Hero animation is CSS only, so it plays before JavaScript loads. Scroll reveals, smooth scroll and the
+  scroll-linked video and process line start after hydration and respect `prefers-reduced-motion`.
+- Theme (light/dark) is applied by a tiny inline script in `<head>` before first paint, so there is no flash.
+- Fonts (Bricolage Grotesque, Geist, Geist Mono) are downloaded and self-hosted by `next/font` at dev/build time.
