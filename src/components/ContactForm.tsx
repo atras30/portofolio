@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import type { Dict } from "@/content/id";
 import { WA_NUMBER } from "@/lib/site";
+import { Select } from "./Select";
 
 type Errors = { name?: string; msg?: string };
 
@@ -15,6 +16,7 @@ export function ContactForm({ dict }: { dict: Dict["contact"]["form"] }) {
   const nameInput = useRef<HTMLInputElement>(null);
   const msgInput = useRef<HTMLTextAreaElement>(null);
   const [errors, setErrors] = useState<Errors>({});
+  const [type, setType] = useState(dict.options[0]);
   const [waLink, setWaLink] = useState<string | null>(null);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -22,7 +24,6 @@ export function ContactForm({ dict }: { dict: Dict["contact"]["form"] }) {
     const data = new FormData(e.currentTarget);
     const name = String(data.get("name") ?? "").trim();
     const contact = String(data.get("contact") ?? "").trim();
-    const type = String(data.get("type") ?? "");
     const msg = String(data.get("msg") ?? "").trim();
 
     const next: Errors = {
@@ -67,13 +68,7 @@ export function ContactForm({ dict }: { dict: Dict["contact"]["form"] }) {
       </div>
       <div className="field">
         <label htmlFor={`${uid}-type`}>{dict.type}</label>
-        <select id={`${uid}-type`} name="type">
-          {dict.options.map((o) => (
-            <option key={o} value={o}>
-              {o}
-            </option>
-          ))}
-        </select>
+        <Select id={`${uid}-type`} value={type} onValueChange={setType} options={dict.options} />
       </div>
       <div className="field">
         <label htmlFor={`${uid}-msg`}>{dict.msg}</label>
