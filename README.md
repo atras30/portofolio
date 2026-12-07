@@ -38,6 +38,17 @@ Other values live in [src/lib/site.ts](src/lib/site.ts) (WhatsApp number, CloudC
 | `src/lib/seo.ts` | Metadata and JSON-LD |
 | `public/media/` | Warteg Online demo video and poster |
 
+## Deploy (Cloudflare Workers, static assets)
+
+The site is a static export: `npm run build` writes everything to `out/`.
+
+- `next.config.ts`: `output: "export"` and `images.unoptimized`.
+- `wrangler.jsonc`: serves `./out` as static assets (the Worker name must match the one in the dashboard).
+- `public/_headers`: cache and content-type headers (copied to `out/_headers`).
+- Dashboard: Workers & Pages > Create application > connect this GitHub repo, set the Git branch to `prod`,
+  build command `npm run build`, deploy command `npx wrangler deploy`.
+- Custom domain: add `atras.my.id` to Cloudflare, then Worker > Settings > Domains & Routes > Add > Custom Domain.
+
 ## Notes
 
 - Hero animation is CSS only, so it plays before JavaScript loads. Scroll reveals, smooth scroll and the

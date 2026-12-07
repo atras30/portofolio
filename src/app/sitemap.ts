@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { LAST_UPDATED, PATHS, SITE_URL } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const languages = { id: SITE_URL + PATHS.id, en: SITE_URL + PATHS.en };
   return [

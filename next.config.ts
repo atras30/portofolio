@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Fully static site: `next build` writes plain files to ./out (served by Cloudflare).
+  output: "export",
+  // The default image optimizer needs a server. The only photo is already a small WebP.
+  images: { unoptimized: true },
   poweredByHeader: false,
   turbopack: {
     rules: {
@@ -9,14 +13,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  async headers() {
-    return [
-      {
-        source: "/media/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
-      },
-    ];
   },
 };
 
