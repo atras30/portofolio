@@ -45,9 +45,11 @@ The site is a static export: `npm run build` writes everything to `out/`.
 - `next.config.ts`: `output: "export"` and `images.unoptimized`.
 - `wrangler.jsonc`: serves `./out` as static assets (the Worker name must match the one in the dashboard).
 - `public/_headers`: cache and content-type headers (copied to `out/_headers`).
-- Dashboard: Workers & Pages > Create application > connect this GitHub repo, set the Git branch to `prod`,
-  build command `npm run build`, deploy command `npx wrangler deploy`.
-- Custom domain: add `atras.my.id` to Cloudflare, then Worker > Settings > Domains & Routes > Add > Custom Domain.
+- Dashboard: Compute (Workers & Pages) > Create application > Import a repository. Pick this repo (production
+  branch `prod`), build command `npm run build`, deploy command `npx wrangler deploy`. Every push to `prod` redeploys.
+- Custom domain: the `atras.my.id` zone must use Cloudflare nameservers. Delete any existing A/AAAA record for the
+  root first, then Worker > Domains tab > Add Domain, leave the subdomain empty.
+- `www`: a proxied `A` record `www` -> `192.0.2.1` plus the Redirect Rule template "Redirect from WWW to root" (301).
 
 ## Notes
 
