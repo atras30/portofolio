@@ -6,7 +6,7 @@ import type { Dict } from "@/content/id";
 import { SECTION_IDS } from "@/lib/site";
 
 export function Process({ dict }: { dict: Dict["process"] }) {
-  const track = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLOListElement>(null);
   const [reached, setReached] = useState(0);
   const total = dict.steps.length;
 
