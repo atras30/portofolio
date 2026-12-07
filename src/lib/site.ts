@@ -1,7 +1,7 @@
 export const SITE_NAME = "Atras Shalhan";
 
-// Set NEXT_PUBLIC_SITE_URL in production (for example https://atrasshalhan.com).
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+// Public URL of the site. Override with NEXT_PUBLIC_SITE_URL (for example a preview domain).
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://atras.my.id").replace(/\/+$/, "");
 
 // WhatsApp number in international format, without "+".
 export const WA_NUMBER = "6281287318166";

@@ -14,13 +14,15 @@ Open http://localhost:3000 (Indonesian) and http://localhost:3000/en (English).
 
 ## Configure
 
-Copy `.env.example` to `.env.local` and set the public URL of the deployed site:
+The public URL defaults to `https://atras.my.id`. To use another one (for example a preview domain), copy
+`.env.example` to `.env.local` and set:
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
+NEXT_PUBLIC_SITE_URL=https://preview.example.com
 ```
 
-It is used for canonical URLs, hreflang, sitemap, Open Graph and JSON-LD.
+It is used for canonical URLs, hreflang, sitemap, Open Graph and JSON-LD. Note that `NEXT_PUBLIC_*` values are
+read at build time, so set it before building.
 
 Other values live in [src/lib/site.ts](src/lib/site.ts) (WhatsApp number, CloudCrafters URL).
 
