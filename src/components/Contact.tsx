@@ -1,6 +1,6 @@
 import type { Dict } from "@/content/id";
 import { vars } from "@/lib/css";
-import { SECTION_IDS, WA_NUMBER } from "@/lib/site";
+import { CONTACT_EMAIL, SECTION_IDS, WA_NUMBER } from "@/lib/site";
 import { ContactForm } from "./ContactForm";
 
 export function Contact({ dict }: { dict: Dict["contact"] }) {
@@ -25,7 +25,10 @@ export function Contact({ dict }: { dict: Dict["contact"] }) {
               </svg>
             </a>
           </div>
-          <p className="loc rise" style={vars({ "--i": 3 })}>
+          <p className="mail rise" style={vars({ "--i": 3 })}>
+            {dict.mail} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </p>
+          <p className="loc rise" style={vars({ "--i": 4 })}>
             <span className="dot" aria-hidden="true" />
             {dict.location}
           </p>

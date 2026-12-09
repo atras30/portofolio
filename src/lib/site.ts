@@ -6,6 +6,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://atras.my.i
 // WhatsApp number in international format, without "+".
 export const WA_NUMBER = "6281287318166";
 
+// Public contact email, shown in the contact section and in the structured data.
+export const CONTACT_EMAIL = "atrasshalhan@gmail.com";
+
 export const CLOUDCRAFTERS_URL = "https://cloudcrafters.id";
 
 // Update when the content changes in a meaningful way (used by the sitemap).

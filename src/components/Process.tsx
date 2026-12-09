@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import type { Dict } from "@/content/id";
+import { vars } from "@/lib/css";
 import { SECTION_IDS } from "@/lib/site";
 
 export function Process({ dict }: { dict: Dict["process"] }) {
@@ -26,7 +27,7 @@ export function Process({ dict }: { dict: Dict["process"] }) {
           <p className="eyebrow">{dict.eyebrow}</p>
           <h2>{dict.h2}</h2>
         </div>
-        <ol className="steps" ref={track} style={{ listStyle: "none", padding: 0 }}>
+        <ol className="steps" ref={track} style={{ listStyle: "none", padding: 0, ...vars({ "--n": total }) }}>
           {dict.steps.map((step, i) => (
             <li key={step.t} className={`step${i < reached ? " on" : ""}`}>
               <span className="step-dot" aria-hidden="true">

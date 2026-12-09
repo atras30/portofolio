@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { Dict } from "@/content/id";
-import { CLOUDCRAFTERS_URL, PATHS, SITE_NAME, SITE_URL, type Lang } from "@/lib/site";
+import { CLOUDCRAFTERS_URL, CONTACT_EMAIL, PATHS, SITE_NAME, SITE_URL, type Lang } from "@/lib/site";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -59,8 +59,9 @@ export function buildJsonLd(lang: Lang, dict: Dict) {
         "@id": personId,
         name: SITE_NAME,
         url,
-        image: `${SITE_URL}/images/atras-shalhan.webp`,
+        image: `${SITE_URL}/images/atras-shalhan-profile.webp`,
         jobTitle: "Fullstack Engineer",
+        email: CONTACT_EMAIL,
         description: dict.meta.description,
         address: {
           "@type": "PostalAddress",
@@ -83,7 +84,7 @@ export function buildJsonLd(lang: Lang, dict: Dict) {
         "@id": `${SITE_URL}/#service`,
         name: `${SITE_NAME}, Fullstack Engineer`,
         url,
-        image: `${SITE_URL}/images/atras-shalhan.webp`,
+        image: `${SITE_URL}/images/atras-shalhan-profile.webp`,
         description: dict.meta.description,
         provider: { "@id": personId },
         areaServed: { "@type": "Country", name: "Indonesia" },

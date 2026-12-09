@@ -59,10 +59,10 @@ export function Hero({ dict }: { dict: Dict["hero"] }) {
         <aside className="hero-side rise-css" style={vars({ "--i": 4 })}>
           <figure className="portrait">
             <Image
-              src="/images/atras-shalhan.webp"
+              src="/images/atras-shalhan-profile.webp"
               alt={dict.portraitAlt}
-              width={640}
-              height={587}
+              width={720}
+              height={720}
               sizes="(max-width: 900px) 340px, 340px"
               preload
             />

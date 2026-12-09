@@ -29,6 +29,26 @@ export const others = [
   },
 ] as const;
 
+// Profile websites, listed after the apps. Screenshots live in public/images/sites/.
+export const websites = [
+  {
+    key: "lintas",
+    name: "PT Lintas Global Indonusa",
+    host: "lintasglobalind.co.id",
+    url: "https://lintasglobalind.co.id",
+    image: "/images/sites/lintasglobalind.webp",
+    tags: ["Company profile", "Product pages", "Quote request"],
+  },
+  {
+    key: "miracle",
+    name: "Miracle Heisa",
+    host: "miracle.atras.my.id",
+    url: "https://miracle.atras.my.id",
+    image: "/images/sites/miracle.webp",
+    tags: ["Personal branding", "Portfolio", "CV download"],
+  },
+] as const;
+
 export const serviceLayout = [
   { key: "landing", span: 2 },
   { key: "web", span: 4 },
