@@ -69,7 +69,7 @@ h3{font-size:1.5rem;line-height:1.15;letter-spacing:-.02em}
 .nav{position:fixed;top:12px;left:50%;translate:-50% 0;width:min(1240px,100% - 2*var(--gutter));z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:transform .6s var(--ease),background .4s}
 .nav.hide{transform:translateY(-140%)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 .95rem/1 var(--f-display);letter-spacing:-.01em}
-.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--ink);color:var(--bg);font:600 .75rem/1 var(--f-mono)}
+.brand-mark{display:block;width:32px;height:32px;border:1px solid var(--line);border-radius:10px;background:#fff;object-fit:cover}
 .nav-links{display:flex;gap:4px}
 .nav-links a{padding:.5em .9em;border-radius:999px;text-decoration:none;font-size:.9rem;color:var(--muted);transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--ink);background:var(--bg)}

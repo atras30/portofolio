@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import type { Dict } from "@/content/id";
@@ -81,9 +82,7 @@ export function Nav({ lang, dict }: { lang: Lang; dict: Dict["nav"] }) {
       onFocusCapture={() => setHidden(false)}
     >
       <a className="brand" href="#top">
-        <span className="brand-mark" aria-hidden="true">
-          AS
-        </span>
+        <Image className="brand-mark" src="/images/logo-mark.webp" alt="" width={32} height={32} loading="eager" />
         <span>Atras Shalhan</span>
       </a>
 
