@@ -16,8 +16,8 @@ export function renderOg(dict: Dict) {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#F4F5F7",
-          color: "#0D1015",
+          background: "#F7F6FB",
+          color: "#0D111D",
           position: "relative",
         }}
       >
@@ -29,7 +29,7 @@ export function renderOg(dict: Dict) {
             width: 760,
             height: 760,
             display: "flex",
-            backgroundImage: "radial-gradient(circle, rgba(255,90,31,0.28), rgba(255,90,31,0))",
+            backgroundImage: "radial-gradient(circle, rgba(91,10,245,0.26), rgba(91,10,245,0))",
           }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
@@ -41,8 +41,8 @@ export function renderOg(dict: Dict) {
               alignItems: "center",
               justifyContent: "center",
               borderRadius: 18,
-              background: "#0D1015",
-              color: "#FF5A1F",
+              background: "#0D111D",
+              color: "#FFFFFF",
               fontSize: 28,
               fontWeight: 700,
             }}
@@ -56,18 +56,18 @@ export function renderOg(dict: Dict) {
           <div style={{ display: "flex", fontSize: 84, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3, maxWidth: 980 }}>
             {dict.hero.tag}
           </div>
-          <div style={{ display: "flex", fontSize: 32, color: "#596270", maxWidth: 900 }}>{dict.meta.ogDescription}</div>
+          <div style={{ display: "flex", fontSize: 32, color: "#5A5F73", maxWidth: 900 }}>{dict.meta.ogDescription}</div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28 }}>
-          <div style={{ display: "flex", color: "#596270" }}>Fullstack Engineer · {dict.hero.location}</div>
+          <div style={{ display: "flex", color: "#5A5F73" }}>Fullstack Engineer · {dict.hero.location}</div>
           <div
             style={{
               display: "flex",
               padding: "14px 28px",
               borderRadius: 999,
-              background: "#FF5A1F",
-              color: "#0D1015",
+              background: "#5B0AF5",
+              color: "#FFFFFF",
               fontWeight: 600,
             }}
           >

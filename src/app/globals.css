@@ -3,16 +3,17 @@
 /* Design tokens and component styles ported 1:1 from the approved design prototype. */
 :root{
   /* Layout idea: left-aligned editorial hero, bento services, a featured demo that scales in on scroll, a plain index for the other projects. */
-  --bg:#F4F5F7;
+  /* Palette follows the logo: near-black, white and violet. */
+  --bg:#F7F6FB;
   --surface:#FFFFFF;
-  --ink:#0D1015;
-  --muted:#596270;
-  --line:#E1E4E9;
-  --accent:#FF5A1F;
-  --accent-ink:#BF3705;
-  --on-accent:#0D1015;
+  --ink:#0D111D;
+  --muted:#5A5F73;
+  --line:#E3E1EF;
+  --accent:#5B0AF5;
+  --accent-ink:#4C09D2;
+  --on-accent:#FFFFFF;
   --bad:#C62828;
-  --shadow:0 1px 2px rgba(13,16,21,.04),0 18px 40px -16px rgba(13,16,21,.16);
+  --shadow:0 1px 2px rgba(13,17,29,.04),0 18px 40px -16px rgba(13,17,29,.16);
   --f-display:var(--font-display),"Helvetica Neue",Arial,sans-serif;
   --f-body:var(--font-geist-sans),system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:var(--font-geist-mono),ui-monospace,"SF Mono",Menlo,monospace;
@@ -22,15 +23,15 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0B0D11;--surface:#13161C;--ink:#F1F3F6;--muted:#98A1B0;--line:#232832;
-    --accent:#FF6A33;--accent-ink:#FF8657;--on-accent:#0B0D11;--bad:#FF8A80;
+    --bg:#0D111D;--surface:#151A2A;--ink:#F4F3FB;--muted:#9AA0B8;--line:#262C42;
+    --accent:#7A3CFF;--accent-ink:#A98BFF;--on-accent:#FFFFFF;--bad:#FF8A80;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -16px rgba(0,0,0,.6);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0B0D11;--surface:#13161C;--ink:#F1F3F6;--muted:#98A1B0;--line:#232832;
-  --accent:#FF6A33;--accent-ink:#FF8657;--on-accent:#0B0D11;--bad:#FF8A80;
+  --bg:#0D111D;--surface:#151A2A;--ink:#F4F3FB;--muted:#9AA0B8;--line:#262C42;
+  --accent:#7A3CFF;--accent-ink:#A98BFF;--on-accent:#FFFFFF;--bad:#FF8A80;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -16px rgba(0,0,0,.6);
   color-scheme:dark;
 }

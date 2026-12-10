@@ -4,8 +4,8 @@ import { CLOUDCRAFTERS_URL, CONTACT_EMAIL, PATHS, SITE_NAME, SITE_URL, type Lang
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4F5F7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0B0D11" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F6FB" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D111D" },
   ],
 };
 
